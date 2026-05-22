@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Consent Form</title>
+
+  <style>
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      width: 500px;
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0px 4px 15px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      margin-top: 0;
+    }
+
+    .terms-box {
+      height: 150px;
+      overflow-y: scroll;
+      border: 1px solid #ccc;
+      padding: 10px;
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      color: white;
+      cursor: pointer;
+      margin-right: 10px;
+    }
+
+    .agree {
+      background: green;
+    }
+
+    .disagree {
+      background: crimson;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h2>User Consent Form</h2>
+
+    <div class="terms-box">
+      <p>1. The user agrees to comply with organizational policies.</p>
+      <p>2. Unauthorized sharing of confidential information is prohibited.</p>
+      <p>3. Access may be revoked if policy violations are identified.</p>
+      <p>4. The organization is not responsible for misuse of provided access.</p>
+      <p>5. By clicking "I Agree", the user confirms acceptance of all terms.</p>
+      <p>6. If the user selects "I Do Not Agree", access will not be granted.</p>
+    </div>
+
+    <input type="text" id="name" placeholder="Full Name">
+
+    <input type="email" id="email" placeholder="Email Address">
+
+    <input type="text" id="org" placeholder="Organization Name">
+
+    <button class="agree" onclick="submitConsent('Agreed')">
+      I Agree
+    </button>
+
+    <button class="disagree" onclick="submitConsent('Not Agreed')">
+      I Do Not Agree
+    </button>
+
+  </div>
+
+  <script>
+
+    function submitConsent(consentValue) {
+
+      const data = {
+        name: document.getElementById("name").value,
+        email: document.getElementById("email").value,
+        org: document.getElementById("org").value,
+        consent: consentValue
+      };
+
+      fetch("https://script.google.com/macros/s/AKfycby3SG7OpUTO6c0LFKp5G0NzmubYVtIikURQPJw17EMh7yYznDfg-nCT54D-wH87AW0muQ/exec", {
+        method: "POST",
+        body: JSON.stringify(data)
+      })
+      .then(response => response.json())
+      .then(result => {
+        alert("Consent Submitted Successfully!");
+      })
+      .catch(error => {
+        console.error(error);
+        alert("Submission Failed");
+      });
+
+    }
+
+  </script>
+
+</body>
+</html>
